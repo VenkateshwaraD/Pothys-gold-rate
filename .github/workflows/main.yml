@@ -1,0 +1,71 @@
+name: Pothys 22KT Gold Rate Monitor
+
+on:
+  schedule:
+    - cron: "30 4 * * *"   # 10:00 AM IST
+    - cron: "30 5 * * *"   # 11:00 AM IST
+    - cron: "30 9 * * *"   # 03:00 PM IST
+    - cron: "40 11 * * *"  # 05:10 PM IST
+    - cron: "30 12 * * *"  # 06:00 PM IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pothys-22kt-gold-rate
+  cancel-in-progress: false
+
+jobs:
+  extract-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Record workflow start
+        run: |
+          echo "Workflow started at:"
+          date -u
+          TZ=Asia/Kolkata date
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          python -m pip install --upgrade pip
+          pip install "playwright>=1.48,<2.0"
+          playwright install --with-deps chromium
+
+      - name: Extract 22KT rate and update README
+        run: python gold_rate.py
+
+      - name: Commit README
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "No README changes."
+          else
+            git commit -m "Update Pothys 22KT gold rate"
+            git push
+          fi
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gold-rate-run-${{ github.run_id }}
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 30
+          
