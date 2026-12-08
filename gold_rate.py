@@ -33,3 +33,6 @@ def extract_rate(page):
     print(f"22KT Tamil Nadu Gold Rate: ₹{rate}/gram")
 
     return rate
+
+if __name__ == "__main__":
+    main()
