@@ -8,7 +8,7 @@
 |---|---|
 | Gold Purity | 22KT |
 | Tamil Nadu Rate | ₹12,025.00/gram |
-| Last Updated | 10-12-2026 11:43:48 AM IST |
+| Last Updated | 10-12-2026 12:45:33 PM IST |
 
 Source: [Pothys Swarnamahal](https://www.pothysswarnamahal.com/)
 
@@ -23,5 +23,6 @@ Source: [Pothys Swarnamahal](https://www.pothysswarnamahal.com/)
 | 09-12-2026 | 06:32:55 PM | ₹12,010.00 |
 | 09-12-2026 | 07:48:58 PM | ₹12,010.00 |
 | 10-12-2026 | 11:43:48 AM | ₹12,025.00 |
+| 10-12-2026 | 12:45:33 PM | ₹12,025.00 |
 
 <!-- GOLD-RATE-END -->
